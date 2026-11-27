@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1b">
+<title>Hipoteza Riemanna — podróż do serca liczb pierwszych</title>
+<style>
+:root{--bg:#080c19;--panel:#11182b;--panel2:#151f36;--ink:#edf2ff;--muted:#a5b1ca;--cyan:#66e3dc;--violet:#a78bfa;--gold:#ffd27d;--line:rgba(178,199,255,.14);--radius:22px;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1d2450 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(8,12,25,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.02em}.brandmark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#091020;font-weight:900}.navlinks{display:flex;gap:25px;align-items:center}.navlinks a{font-size:.9rem;color:var(--muted);transition:.2s}.navlinks a:hover,.navlinks a.active{color:var(--cyan)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 11px}
+.hero{min-height:660px;display:grid;align-items:center;position:relative;isolation:isolate;padding:90px 0 105px;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 78% 47%,rgba(102,227,220,.12),transparent 25%),radial-gradient(circle at 65% 52%,rgba(167,139,250,.16),transparent 36%)}.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800}.eyebrow:before{content:"";width:25px;height:1px;background:var(--cyan)}h1{font-size:clamp(2.7rem,6vw,5.3rem);line-height:1.02;letter-spacing:-.055em;margin:22px 0}.gradient{background:linear-gradient(100deg,#f3f6ff 10%,#8fe9e2 58%,#bca8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:1.13rem;color:var(--muted);max-width:570px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 20px;font-weight:750;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px)}.primary{background:linear-gradient(110deg,var(--cyan),#a9f3d9);color:#07121d;border:0;box-shadow:0 10px 35px #66e3dc25}.secondary{background:#ffffff08;color:var(--ink)}.hero-art{height:440px;position:relative;display:grid;place-items:center}.orbit{position:absolute;width:min(36vw,390px);aspect-ratio:1;border:1px solid #8da7ff35;border-radius:50%;animation:spin 34s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan);top:15%;left:17%}.orbit:after{top:auto;left:auto;bottom:14%;right:12%;background:var(--violet);box-shadow:0 0 20px var(--violet)}.orbit.two{width:min(27vw,290px);border-style:dashed;animation:spin 25s linear infinite reverse}.orbit.three{width:min(19vw,205px);border-color:#ffd27d55;animation-duration:19s}.hero-formula{font-family:Georgia,serif;font-size:clamp(2.5rem,5vw,4.4rem);color:#fff;text-shadow:0 0 35px #9d8aff80;animation:float 5s ease-in-out infinite}.star{position:absolute;color:#b9c9ff;opacity:.7;animation:twinkle 3s ease-in-out infinite}.star.s1{top:12%;left:12%}.star.s2{right:9%;top:20%;animation-delay:1s}.star.s3{bottom:13%;left:22%;animation-delay:1.7s}.scrollhint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-13px)}}@keyframes twinkle{50%{opacity:.18;transform:scale(.7)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+section{padding:94px 0}.section-head{max-width:720px;margin-bottom:38px}.kicker{color:var(--cyan);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.73rem}.section-head h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;letter-spacing:-.04em;margin:12px 0}.section-head p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,#17223b,#10172a);border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:0 18px 50px #00000018}.card-icon{width:43px;height:43px;border-radius:13px;background:#66e3dc18;color:var(--cyan);display:grid;place-items:center;font-size:1.25rem;margin-bottom:18px}.card h3{margin:0 0 9px;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.94rem}.math{font-family:Georgia,serif;color:#fff;background:#090f20;border:1px solid #9c9cff30;border-radius:16px;padding:22px;text-align:center;font-size:clamp(1.05rem,2.4vw,1.55rem);overflow-x:auto;margin:22px 0}.math small{display:block;font: .75rem/1.5 ui-sans-serif,system-ui;color:var(--muted);margin-top:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.panel{background:linear-gradient(145deg,#151f35,#0f1628);border:1px solid var(--line);border-radius:var(--radius);padding:27px}.panel h3{margin:0 0 10px}.panel p{color:var(--muted)}.steps{display:grid;gap:14px}.step{display:flex;gap:14px;align-items:flex-start}.num{flex:0 0 32px;height:32px;border-radius:10px;background:#a78bfa22;color:#c7b5ff;display:grid;place-items:center;font-weight:800}.step p{margin:2px 0;color:var(--muted)}.step strong{color:var(--ink)}
+.lab{background:radial-gradient(ellipse at 50% 0%,#1c2850 0,transparent 55%),#0b1121;border-block:1px solid var(--line)}.labgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:stretch}.controls{display:grid;gap:22px}.control label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.92rem}.value{color:var(--cyan);font-variant-numeric:tabular-nums}.control input[type=range]{width:100%;accent-color:var(--cyan);margin:14px 0 4px}.hint{font-size:.78rem;color:var(--muted)}.chartbox{min-width:0;background:#080e1d;border:1px solid var(--line);border-radius:18px;padding:14px}.chartbox canvas{width:100%;height:330px;display:block}.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;padding:8px 6px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}.readout{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.metric{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:13px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:1.25rem;color:var(--cyan);font-variant-numeric:tabular-nums}
+.note{border-left:2px solid var(--gold);padding:3px 0 3px 17px;color:var(--muted);font-size:.9rem;margin-top:18px}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.era{border-top:1px solid #7182ad66;padding-top:18px}.era time{color:var(--cyan);font-weight:800;font-size:.83rem}.era h3{font-size:1rem;margin:8px 0}.era p{color:var(--muted);font-size:.88rem;margin:0}.quote{font:italic 1.2rem/1.55 Georgia,serif;color:#e5e9ff;border-left:3px solid var(--violet);padding:6px 0 6px 22px;margin:26px 0}.faq{display:grid;gap:10px;max-width:850px}.faq details{background:#121b30;border:1px solid var(--line);border-radius:15px;padding:17px 20px}.faq summary{cursor:pointer;font-weight:750}.faq details p{color:var(--muted);margin-bottom:3px}.footer{border-top:1px solid var(--line);padding:32px 0 45px;color:var(--muted);font-size:.85rem}.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){.hero-grid,.split,.labgrid{grid-template-columns:1fr}.hero{padding:65px 0 80px}.hero-art{height:320px}.orbit{width:290px}.orbit.two{width:220px}.orbit.three{width:150px}.cards{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#0d1426;padding:20px 24px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}}
+@media(max-width:560px){.wrap{width:min(100% - 30px,var(--max))}.hero{min-height:auto;padding:62px 0 65px}.hero-grid{gap:15px}.hero-art{height:270px}.orbit{width:245px}.orbit.two{width:185px}.orbit.three{width:130px}.cards,.timeline{grid-template-columns:1fr}section{padding:70px 0}.card,.panel{padding:21px}.chartbox canvas{height:260px}.readout{grid-template-columns:1fr 1fr}.scrollhint{display:none}.nav{height:64px}.navlinks{top:64px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#start"><span class="brandmark">ζ</span><span>RIEMANN<span style="color:var(--cyan)">.</span></span></a>
+<nav class="navlinks" id="navlinks"><a href="#idea">Idea</a><a href="#zeta">Funkcja ζ</a><a href="#lab">Laboratorium</a><a href="#history">Historia</a><a href="#faq">FAQ</a></nav>
+<button class="menu" id="menu" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero" id="start"><div class="wrap hero-grid">
+<div><span class="eyebrow">Matematyka · liczby pierwsze · nieskończoność</span><h1><span class="gradient">Tajemnica</span><br>liczb pierwszych.</h1>
+<p class="lead">Jedno równanie, niezwykły porządek ukryty wśród liczb pierwszych i problem, który od ponad 165 lat pozostaje nierozwiązany.</p>
+<div class="actions"><a class="btn primary" href="#idea">Odkryj hipotezę <span>↘</span></a><a class="btn secondary" href="#lab">Uruchom laboratorium</a></div>
+</div>
+<div class="hero-art" aria-label="Animowana ilustracja symbolizująca funkcję dzeta"><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span><div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div><div class="hero-formula">ζ(s) = 0?</div></div>
+</div><div class="scrollhint">Przewiń, aby poznać historię <span>↓</span></div></section>
+
+<section id="idea"><div class="wrap"><div class="section-head reveal"><span class="kicker">01 / Główna idea</span><h2>O co właściwie chodzi<br>w hipotezie Riemanna?</h2><p>To przypuszczenie o miejscach zerowych pewnej funkcji zespolonej. Jego konsekwencje sięgają samego rozmieszczenia liczb pierwszych.</p></div>
+<div class="cards">
+<article class="card reveal"><div class="card-icon">✳</div><h3>Liczby pierwsze</h3><p>Liczby naturalne większe od 1, które mają dokładnie dwa dzielniki: 1 i samą siebie. Są podstawowymi „cegiełkami” arytmetyki.</p></article>
+<article class="card reveal"><div class="card-icon">∑</div><h3>Funkcja dzeta</h3><p>Funkcja Riemanna ζ(s) zaczyna się od nieskończonego szeregu odwrotności potęg. Dzięki przedłużeniu analitycznemu ma znacznie bogatszą strukturę.</p></article>
+<article class="card reveal"><div class="card-icon">◎</div><h3>Linia krytyczna</h3><p>Hipoteza mówi, że każde nietrywialne zero funkcji dzeta leży na prostej, na której część rzeczywista s wynosi 1/2.</p></article>
+</div>
+<div class="math">Re(s) = ½ <small>Wszystkie nietrywialne zera funkcji ζ(s) powinny leżeć na tej pionowej prostej.</small></div>
+</div></section>
+
+<section id="zeta"><div class="wrap split">
+<div class="reveal"><div class="section-head"><span class="kicker">02 / Narzędzie matematyczne</span><h2>Funkcja, która łączy analizę z arytmetyką</h2><p>Dla liczby zespolonej s o części rzeczywistej większej od 1 funkcję dzeta definiuje szereg:</p></div>
+<div class="math">ζ(s) = 1 + 1/2<sup>s</sup> + 1/3<sup>s</sup> + 1/4<sup>s</sup> + ⋯</div>
+<p style="color:var(--muted)">Leonhard Euler odkrył niezwykły związek tego szeregu z liczbami pierwszymi. To tzw. iloczyn Eulera:</p>
+<div class="math">ζ(s) = ∏<sub>p — pierwsze</sub> (1 − p<sup>−s</sup>)<sup>−1</sup></div>
+</div>
+<div class="panel reveal"><h3>Dlaczego to zaskakujące?</h3><p>Po lewej stronie pojawiają się wszystkie liczby naturalne, a po prawej wyłącznie liczby pierwsze. Równość pokazuje, że funkcja dzeta koduje informację o liczbach pierwszych.</p>
+<div class="steps">
+<div class="step"><span class="num">1</span><p><strong>Szereg</strong><br>Sumujemy odwrotności potęg kolejnych liczb.</p></div>
+<div class="step"><span class="num">2</span><p><strong>Iloczyn Eulera</strong><br>Ten sam obiekt można zapisać przez wszystkie liczby pierwsze.</p></div>
+<div class="step"><span class="num">3</span><p><strong>Zera funkcji</strong><br>Ich położenie wiąże się z dokładnością opisu rozmieszczenia liczb pierwszych.</p></div>
+</div></div>
+</div></section>
+
+<section class="lab" id="lab"><div class="wrap"><div class="section-head reveal"><span class="kicker">03 / Interaktywne laboratorium</span><h2>Zobacz liczby pierwsze w działaniu</h2><p>Przesuwaj suwaki i obserwuj, jak zmienia się funkcja π(x), czyli liczba liczb pierwszych nie większych niż x, oraz jej przybliżenie x / ln(x).</p></div>
+<div class="labgrid">
+<div class="panel controls reveal">
+<div class="control"><label for="limit">Zakres x <span class="value" id="limitVal">100</span></label><input id="limit" type="range" min="30" max="500" step="10" value="100"><div class="hint">Maksymalna liczba na osi poziomej.</div></div>
+<div class="control"><label for="smooth">Wygładzenie wykresu <span class="value" id="smoothVal">1.0×</span></label><input id="smooth" type="range" min="5" max="20" value="10"><div class="hint">Zmienia skalę pomocniczego przybliżenia, aby łatwiej porównać przebiegi.</div></div>
+<div class="readout"><div class="metric"><small>π(x) — dokładnie</small><strong id="primeCount">25</strong></div><div class="metric"><small>x / ln(x)</small><strong id="approxCount">21.7</strong></div></div>
+<div class="note">To wizualizacja twierdzenia o liczbach pierwszych, a nie test hipotezy Riemanna. Hipoteza dotyczy subtelniejszego błędu w przybliżeniu.</div>
+</div>
+<div class="chartbox reveal"><canvas id="primeChart" role="img" aria-label="Wykres liczby liczb pierwszych do x oraz przybliżenia x przez logarytm naturalny"></canvas><div class="legend"><span><i class="dot" style="background:#66e3dc"></i>π(x), liczba pierwszych</span><span><i class="dot" style="background:#a78bfa"></i>x / ln(x)</span></div></div>
+</div></div></section>
+
+<section><div class="wrap split">
+<div class="panel reveal"><span class="kicker">Mała ciekawostka</span><h2 style="font-size:2rem;line-height:1.15">Dlaczego akurat ½?</h2><p>Funkcja dzeta ma tzw. równanie funkcyjne, które wiąże jej wartości w punktach s oraz 1−s. Prosta Re(s)=1/2 jest osią symetrii tego przekształcenia w pasie krytycznym.</p><div class="math">0 &lt; Re(s) &lt; 1<small>Pas krytyczny — obszar, w którym znajdują się nietrywialne zera.</small></div></div>
+<div class="reveal"><div class="section-head"><span class="kicker">Ważne rozróżnienie</span><h2>Co wiemy, a czego nie?</h2></div><div class="steps">
+<div class="step"><span class="num">✓</span><p><strong>Wiele zer sprawdzono</strong><br>Obliczenia numeryczne potwierdzają hipotezę dla ogromnej liczby początkowych zer.</p></div>
+<div class="step"><span class="num">✓</span><p><strong>Istnieją ważne wyniki częściowe</strong><br>Matematycy udowodnili m.in. wiele twierdzeń o zerach leżących na linii krytycznej.</p></div>
+<div class="step"><span class="num">?</span><p><strong>Pełny dowód wciąż nie istnieje</strong><br>Sprawdzenie dowolnie wielu przykładów nie zastępuje dowodu dla wszystkich zer.</p></div>
+</div></div>
+</div></section>
+
+<section id="history"><div class="wrap"><div class="section-head reveal"><span class="kicker">04 / Krótka historia</span><h2>Od 1859 roku do dziś</h2><p>Jedna krótka praca zapoczątkowała jeden z najważniejszych programów badawczych współczesnej matematyki.</p></div>
+<div class="timeline">
+<div class="era reveal"><time>1737</time><h3>Euler</h3><p>Odkrywa iloczyn łączący funkcję dzeta z liczbami pierwszymi.</p></div>
+<div class="era reveal"><time>1859</time><h3>Riemann</h3><p>Publikuje pracę o liczbach pierwszych i formułuje słynną hipotezę.</p></div>
+<div class="era reveal"><time>XX wiek</time><h3>Rozwój teorii</h3><p>Powstają nowe metody analizy zespolonej i teorii liczb.</p></div>
+<div class="era reveal"><time>Dziś</time><h3>Otwarte wyzwanie</h3><p>Hipoteza pozostaje nierozstrzygnięta i jest jednym z problemów milenijnych.</p></div>
+</div><blockquote class="quote reveal">„Hipoteza Riemanna jest jednym z tych pytań, w których prostota sformułowania kontrastuje z głębią matematyki”.</blockquote>
+</div></section>
+
+<section id="faq"><div class="wrap"><div class="section-head reveal"><span class="kicker">05 / Pytania i odpowiedzi</span><h2>Wyjaśnijmy najważniejsze wątpliwości</h2></div>
+<div class="faq reveal">
+<details><summary>Czy hipoteza Riemanna została udowodniona?</summary><p>Nie. Według stanu na 2026 rok pozostaje problemem otwartym. Nie znamy ani dowodu, ani kontrprzykładu.</p></details>
+<details><summary>Czym są zera nietrywialne?</summary><p>To zera funkcji dzeta w pasie krytycznym 0 &lt; Re(s) &lt; 1. „Trywialne” zera leżą w ujemnych parzystych liczbach całkowitych.</p></details>
+<details><summary>Dlaczego matematycy się tym przejmują?</summary><p>Położenie zer kontroluje wielkość odchyleń w przybliżeniach opisujących rozmieszczenie liczb pierwszych. Dowód miałby daleko idące konsekwencje w teorii liczb.</p></details>
+<details><summary>Czy ma to znaczenie dla kryptografii?</summary><p>Hipoteza jest fundamentalna dla teorii liczb, ale jej rozwiązanie nie oznacza automatycznie złamania współczesnych systemów kryptograficznych.</p></details>
+</div></div></section>
+</main>
+<footer class="footer"><div class="wrap footerrow"><span>ζ · Matematyka ukryta w liczbach pierwszych</span><span>Materiał edukacyjny · Interaktywna demonstracja</span></div></footer>
+<script>
+const menu=document.getElementById('menu'), nav=document.getElementById('navlinks');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'✕':'☰'});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const sections=[...document.querySelectorAll('main section[id]')], links=[...nav.querySelectorAll('a')];
+const activeObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-25% 0px -65% 0px'});
+sections.forEach(s=>activeObserver.observe(s));
+const limit=document.getElementById('limit'),smooth=document.getElementById('smooth'),canvas=document.getElementById('primeChart'),ctx=canvas.getContext('2d');
+const isPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+function draw(){
+ const max=+limit.value,scale=+smooth.value/10;
+ document.getElementById('limitVal').textContent=max;document.getElementById('smoothVal').textContent=scale.toFixed(1)+'×';
+ const primes=[];let count=0;for(let x=2;x<=max;x++){if(isPrime(x))count++;primes.push({x,y:count,approx:x>1?x/Math.log(x):0})}
+ document.getElementById('primeCount').textContent=count;
+ document.getElementById('approxCount').textContent=(max/Math.log(max)).toFixed(1);
+ const dpr=window.devicePixelRatio||1,rect=canvas.getBoundingClientRect();canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const w=rect.width,h=rect.height,p={l:42,r:15,t:18,b:34},cw=w-p.l-p.r,ch=h-p.t-p.b;
+ ctx.clearRect(0,0,w,h);ctx.font='11px system-ui';ctx.lineWidth=1;
+ const top=Math.max(5,count*1.12);
+ for(let i=0;i<=4;i++){let y=p.t+ch*i/4;ctx.strokeStyle='rgba(180,198,235,.13)';ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillStyle='#8492ad';ctx.textAlign='right';ctx.fillText(Math.round(top*(1-i/4)),p.l-8,y+4)}
+ for(let i=0;i<=5;i++){let x=p.l+cw*i/5;ctx.fillStyle='#8492ad';ctx.textAlign='center';ctx.fillText(Math.round(max*i/5),x,h-10)}
+ const X=x=>p.l+(x-1)/(max-1)*cw,Y=y=>p.t+ch-(y/top)*ch;
+ function path(key,color,width){ctx.beginPath();let started=false;primes.forEach(o=>{let v=o[key]*(key==='approx'?scale:1);if(v>top*1.2)return;let x=X(o.x),y=Y(v);if(!started){ctx.moveTo(x,y);started=true}else ctx.lineTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke()}
+ path('approx','#a78bfa',2.4);path('y','#66e3dc',2.8);
+ ctx.fillStyle='#a5b1ca';ctx.textAlign='left';ctx.fillText('liczba liczb pierwszych',p.l,12);
+}
+limit.addEventListener('input',draw);smooth.addEventListener('input',draw);window.addEventListener('resize',draw);draw();
+</script>
+</body></html>
